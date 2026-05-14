@@ -1,0 +1,19 @@
+name: kestra_aiops_platform
+
+services:
+
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+    - /var/run/docker.sock:/var/run/docker.sock
+
+
+  kestra:
+    image: kestra/kestra:latest
+    ports:
+      - "8085:8080"
+    command: server local

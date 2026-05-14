@@ -1,0 +1,13 @@
+name: AI Incident Alert
+
+on:
+  workflow_dispatch:
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Trigger Incident API
+        run: |
+          curl -X POST http://localhost:8000/api/v1/analyze-incident               -H "Content-Type: application/json"               -d '{"logs":"GitHub Actions build failure detected"}'

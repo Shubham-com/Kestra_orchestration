@@ -1,0 +1,24 @@
+id: kestra_aiops_workflow
+namespace: company.devops
+
+triggers:
+  - id: every_hour
+    type: io.kestra.plugin.core.trigger.Schedule
+    cron: "0 * * * *"
+
+tasks:
+
+  - id: fetch_error_logs
+    type: io.kestra.plugin.core.http.Request
+    uri: http://host.docker.internal:8000/api/v1/error-logs
+    method: GET
+
+  - id: analyze_incident
+    type: io.kestra.plugin.core.http.Request
+    uri: http://host.docker.internal:8000/api/v1/analyze-incident
+    method: POST
+    contentType: application/json
+    body: |
+      {{ {
+        "logs": outputs.fetch_error_logs.body | jq(".") | first
+      } | toJson }}
